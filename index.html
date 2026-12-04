@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>TRADE INVEST — Démonstration</title>
+<style>
+:root{--bg:#080b12;--panel:#111722;--panel2:#171f2c;--gold:#d8ad4c;--muted:#9aa6b7;--green:#16b981;--red:#ef5350;--line:#263142}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#202b3d 0,#080b12 48%);color:#f5f7fb;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#f1d27b,#9d7022);display:grid;place-items:center;color:#111;font-weight:900;font-size:21px}
+h1{font-size:20px;letter-spacing:1.5px;margin:0;color:var(--gold)}.sub{font-size:12px;color:var(--muted)}
+.demo{border:1px solid #6c5528;color:#f3d78d;background:#2a2111;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:800;letter-spacing:.7px}
+.tabs{display:flex;gap:8px;background:#0d121b;border:1px solid var(--line);padding:6px;border-radius:14px;margin:18px 0}
+.tabs button,.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--panel2);color:#fff;font-weight:650;cursor:pointer}
+.tabs button{flex:1}.tabs button.active,.btn.primary{background:var(--gold);color:#17130a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(150deg,#151e2b,#101620);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 12px 30px #0002}
+.card h2{font-size:15px;margin:0 0 12px}.muted{color:var(--muted)}.balance{font-size:30px;font-weight:800;color:var(--gold);letter-spacing:.3px}.small{font-size:12px;color:var(--muted)}
+.quote{font-size:35px;font-weight:800;color:var(--gold)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chart{margin-top:14px;background:#070b11;border:1px solid #202a39;border-radius:14px;padding:12px}.chart svg{width:100%;height:auto;display:block}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;color:#c5cfdd;font-size:12px;margin:10px 0 5px}
+input,select{width:100%;border:1px solid #354256;border-radius:10px;background:#090e16;color:white;padding:12px;font:inherit}
+.btn{margin-top:12px;width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{padding:11px;border:1px solid #315c4d;background:#10251f;color:#b5f2d8;border-radius:10px;margin-top:12px;font-size:13px}
+.warning{margin-top:16px;padding:13px;border:1px solid #65512b;background:#241d11;color:#e8d8ae;border-radius:12px;font-size:12px}
+.list{display:grid;gap:8px}.item{padding:11px 12px;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;gap:10px}
+a{color:#e6c46f;text-decoration:none}a:hover{text-decoration:underline}.wa{display:inline-flex;align-items:center;gap:8px;background:#123528;color:#b5f2d8;border:1px solid #246448;padding:11px 14px;border-radius:11px;font-weight:700}
+.hidden{display:none!important}.full{grid-column:1/-1}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.formrow{grid-template-columns:1fr}.top{align-items:flex-start}.balance{font-size:27px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">TI</div><div><h1>TRADE INVEST</h1><div class="sub">Votre espace de démonstration</div></div></div>
+  <span class="demo">MODE DÉMO</span>
+</header>
+
+<div class="tabs" role="tablist">
+  <button class="active" data-tab="investor">Investisseur</button>
+  <button data-tab="admin">Administrateur</button>
+</div>
+
+<section id="investor">
+  <div class="grid">
+    <article class="card"><div class="small">SOLDE DE DÉMONSTRATION</div><div class="balance">2 100 FCFA</div><div class="small">Montant fictif — aucune valeur monétaire</div></article>
+    <article class="card"><div class="small">COTE DU JOUR</div><div class="quote" id="investorQuote">En attente</div><div class="small" id="quoteStatus">Aucune cote publiée</div></article>
+    <article class="card full">
+      <div class="row"><h2>Évolution — graphique illustratif</h2><span class="small">1H</span></div>
+      <div class="chart">
+        <svg viewBox="0 0 700 245" role="img" aria-label="Graphique fictif en chandeliers">
+          <g stroke="#263142" stroke-width="1">
+            <path d="M0 35H700M0 80H700M0 125H700M0 170H700M0 215H700"/>
+            <path d="M70 0V230M170 0V230M270 0V230M370 0V230M470 0V230M570 0V230M670 0V230"/>
+          </g>
+          <path d="M0 180H700" stroke="#d8ad4c" stroke-dasharray="5 6" opacity=".8"/>
+          <g stroke-width="3">
+            <g stroke="#16b981" fill="#16b981"><path d="M45 95V165M40 112H50V145H40Z"/><path d="M105 75V145M100 88H110V125H100Z"/><path d="M225 90V170M220 108H230V145H220Z"/><path d="M285 55V125M280 70H290V105H280Z"/><path d="M345 45V110M340 60H350V95H340Z"/><path d="M465 70V155M460 85H470V135H460Z"/><path d="M525 40V105M520 55H530V88H520Z"/><path d="M645 30V100M640 45H650V80H640Z"/></g>
+            <g stroke="#ef5350" fill="#ef5350"><path d="M165 55V125M160 70H170V110H160Z"/><path d="M405 35V115M400 50H410V95H400Z"/><path d="M585 50V130M580 65H590V110H580Z"/></g>
+          </g>
+        </svg>
+        <div class="small">Données fictives, sans connexion à un marché réel.</div>
+      </div>
+    </article>
+    <article class="card">
+      <h2>Demandes de démonstration</h2>
+      <div class="formrow">
+        <div><label for="operation">Opération</label><select id="operation"><option>Dépôt simulé</option><option>Retrait simulé</option></select></div>
+        <div><label for="amount">Montant fictif (FCFA)</label><input id="amount" type="number" min="1" placeholder="Ex. 2100"></div>
+      </div>
+      <label for="phone">Numéro Mixx (facultatif pour la démo)</label><input id="phone" inputmode="tel" placeholder="Aucun paiement ne sera envoyé">
+      <button class="btn primary" id="requestBtn">Enregistrer une demande fictive</button>
+      <div id="requestNotice" class="notice hidden">Demande de démonstration enregistrée. Aucun transfert n'a été effectué.</div>
+    </article>
+    <article class="card">
+      <h2>Historique local</h2><div id="history" class="list"><div class="small">Aucune demande enregistrée.</div></div>
+    </article>
+    <article class="card full">
+      <div class="row"><div><h2>Actualités et annonces</h2><div class="small">Suivez les communications officielles.</div></div><a class="wa" href="https://whatsapp.com/channel/0029Vb9m55lLdQea5EEvtp2S" target="_blank" rel="noopener">WhatsApp ↗</a></div>
+    </article>
+  </div>
+</section>
+
+<section id="admin" class="hidden">
+  <div class="grid">
+    <article class="card">
+      <h2>Publication manuelle de la cote</h2>
+      <label for="adminQuote">Nouvelle cote</label><input id="adminQuote" type="number" min="0.01" step="0.01" placeholder="Ex. 18.64">
+      <button class="btn primary" id="publishBtn">Publier dans cette démo</button>
+      <div id="publishNotice" class="notice hidden">Cote mise à jour dans cette démonstration.</div>
+    </article>
+    <article class="card"><h2>Cote actuellement affichée</h2><div class="quote" id="adminCurrentQuote">En attente</div><div class="small">Publication locale à ce navigateur uniquement.</div></article>
+    <article class="card full"><h2>Historique des cotes</h2><div id="quoteHistory" class="list"><div class="small">Aucune publication.</div></div></article>
+  </div>
+</section>
+
+<div class="warning"><strong>Important — prototype uniquement.</strong> Cette page ne réalise aucun dépôt ni retrait réel, ne contacte pas Mixx by Yas et ne conserve pas les données sur un serveur. Les soldes, cotes et résultats sont fictifs. Ne versez pas d'argent sur la base de cette démonstration. Toute future activité financière nécessite des autorisations, des conditions transparentes et une intégration officielle du prestataire.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let currentQuote=null, requests=[], quoteHistory=[];
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
+ $('investor').classList.toggle('hidden',btn.dataset.tab!=='investor');
+ $('admin').classList.toggle('hidden',btn.dataset.tab!=='admin');
+}));
+function renderQuotes(){
+ const value=currentQuote===null?'En attente':currentQuote;
+ $('investorQuote').textContent=value; $('adminCurrentQuote').textContent=value;
+ $('quoteStatus').textContent=currentQuote===null?'Aucune cote publiée':'Cote publiée — donnée fictive';
+ $('quoteHistory').innerHTML=quoteHistory.length?quoteHistory.map((q,i)=>`<div class="item"><span>Publication ${quoteHistory.length-i}</span><strong>${q}</strong></div>`).join(''):'<div class="small">Aucune publication.</div>';
+}
+$('publishBtn').addEventListener('click',()=>{
+ const v=Number($('adminQuote').value);
+ if(!Number.isFinite(v)||v<=0){$('adminQuote').focus();return;}
+ currentQuote=v.toFixed(2);quoteHistory.unshift(currentQuote);renderQuotes();
+ $('publishNotice').classList.remove('hidden');
+});
+$('requestBtn').addEventListener('click',()=>{
+ const v=Number($('amount').value);
+ if(!Number.isFinite(v)||v<=0){$('amount').focus();return;}
+ const op=$('operation').value, phone=$('phone').value.trim();
+ requests.unshift({op,amount:Math.round(v).toLocaleString('fr-FR'),phone:phone||'Non renseigné'});
+ $('history').innerHTML=requests.map(r=>`<div class="item"><span>${r.op}<br><small class="muted">Mixx by Yas — démo</small></span><strong>${r.amount} FCFA</strong></div>`).join('');
+ $('requestNotice').classList.remove('hidden');
+ $('amount').value='';$('phone').value='';
+});
+</script>
+</body></html>
